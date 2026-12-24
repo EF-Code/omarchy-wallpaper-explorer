@@ -45,9 +45,10 @@ prune_thumbnail_cache() {
 }
 
 thumbnail_for() {
-  local image="$1" fingerprint="$2" hash thumbnail temporary
-  case "${image##*.}" in
-    webp|WEBP) ;;
+  local image="$1" fingerprint="$2" hash thumbnail temporary extension
+  extension=${image##*.}
+  case "${extension,,}" in
+    webp) ;;
     *) printf '%s' "$image"; return 0 ;;
   esac
   (( SECONDS < scan_deadline )) || return 1

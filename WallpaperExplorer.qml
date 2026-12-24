@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "WallpaperModel.js" as Model
 
@@ -51,11 +52,11 @@ Item {
   readonly property string discoveryScript: root.pluginDirectory + "/discover.sh"
   readonly property string applyScript: root.pluginDirectory + "/apply.sh"
 
-  property color foreground: Color.menu.text
+  property color foreground: Commons.Color.menu.text
   property color mutedForeground: Qt.alpha(root.foreground, 0.64)
-  property color surface: Color.menu.background
+  property color surface: Commons.Color.menu.background
   property color surfaceRaised: Qt.alpha(root.foreground, 0.06)
-  property color accent: Color.accent
+  property color accent: Commons.Color.accent
   property color scrim: Qt.rgba(0, 0, 0, 0.78)
 
 
@@ -137,6 +138,7 @@ Item {
     var parsed = Model.parseRows(raw)
     root.loading = false
     root.themes = parsed.themes
+    root.view = "themes"
     root.currentThemeSlug = parsed.currentTheme
     root.currentBackgroundPath = parsed.currentBackground
     root.themeIndex = 0
@@ -436,6 +438,7 @@ Item {
                 spacing: 0
 
                 Text {
+                  textFormat: Text.PlainText
                   Layout.fillWidth: true
                   text: root.view === "themes" ? "Wallpaper Explorer" : root.selectedTheme.name
                   color: root.foreground
@@ -446,6 +449,7 @@ Item {
                 }
 
                 Text {
+                  textFormat: Text.PlainText
                   Layout.fillWidth: true
                   text: root.view === "themes"
                     ? "Choose a wallpaper from any installed Omarchy theme"
@@ -489,6 +493,7 @@ Item {
             }
 
             Text {
+              textFormat: Text.PlainText
               visible: root.view === "themes" && root.currentThemeSlug !== ""
               Layout.fillWidth: true
               text: "Current theme: " + Model.titleForSlug(root.currentThemeSlug)
@@ -553,6 +558,7 @@ Item {
                         visible: !themePreview.visible
                         color: Qt.alpha(root.accent, 0.12)
                         Text {
+                          textFormat: Text.PlainText
                           anchors.centerIn: parent
                           text: modelData.count > 0 && modelData.preview
                             ? "Loading preview…" : "No preview"
@@ -578,6 +584,7 @@ Item {
                           spacing: 0
 
                           Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: modelData.name
                             color: root.foreground
@@ -588,6 +595,7 @@ Item {
                           }
 
                           Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: modelData.count === 1
                               ? "1 wallpaper" : modelData.count + " wallpapers"
@@ -617,6 +625,7 @@ Item {
                     visible: !root.loading && root.filteredThemes.length === 0
 
                     Text {
+                      textFormat: Text.PlainText
                       anchors.horizontalCenter: parent.horizontalCenter
                       text: "No matching themes"
                       color: root.foreground
@@ -626,6 +635,7 @@ Item {
                     }
 
                     Text {
+                      textFormat: Text.PlainText
                       anchors.horizontalCenter: parent.horizontalCenter
                       text: "Try a different search term."
                       color: root.mutedForeground
@@ -688,6 +698,7 @@ Item {
                         height: Style.space(38)
                         color: Qt.alpha(root.surface, 0.96)
                         Text {
+                          textFormat: Text.PlainText
                           anchors.fill: parent
                           anchors.leftMargin: Style.space(12)
                           anchors.rightMargin: Style.space(12)
@@ -716,6 +727,7 @@ Item {
                     visible: !root.loading && (!root.selectedTheme || root.selectedTheme.backgrounds.length === 0)
 
                     Text {
+                      textFormat: Text.PlainText
                       anchors.horizontalCenter: parent.horizontalCenter
                       text: "No wallpapers in this theme"
                       color: root.foreground
@@ -725,6 +737,7 @@ Item {
                     }
 
                     Text {
+                      textFormat: Text.PlainText
                       anchors.horizontalCenter: parent.horizontalCenter
                       text: "Choose another theme to continue."
                       color: root.mutedForeground
@@ -741,16 +754,18 @@ Item {
               spacing: Style.space(10)
 
               Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 visible: root.statusMessage !== ""
                 text: root.statusMessage
-                color: root.statusError ? Color.urgent : root.mutedForeground
+                color: root.statusError ? Commons.Color.urgent : root.mutedForeground
                 font.family: Style.font.family
                 font.pixelSize: Style.font.caption
                 elide: Text.ElideRight
               }
 
               Text {
+                textFormat: Text.PlainText
                 visible: root.statusMessage === ""
                 text: root.view === "themes" ? "Enter to browse · Esc to close" : "Enter to apply · Esc to go back"
                 color: root.mutedForeground

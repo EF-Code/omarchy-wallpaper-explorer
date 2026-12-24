@@ -1,13 +1,14 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
   id: root
   moduleName: "io.github.ef-code.wallpaper-explorer"
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   BarIconButton {
     id: button
@@ -17,7 +18,7 @@ BarWidget {
     tooltipText: "Wallpaper Explorer"
     active: root.bar && root.bar.shell ? root.bar.shell.isPluginOpen(root.moduleName) : false
     useActiveColor: true
-    activeColor: Color.accent
+    activeColor: Commons.Color.accent
 
     onPressed: function(buttonCode) {
       if (!root.bar || !root.bar.shell) return

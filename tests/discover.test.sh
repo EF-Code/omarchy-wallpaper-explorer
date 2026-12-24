@@ -14,7 +14,7 @@ mkdir -p "$test_root/omarchy/themes/stock/backgrounds" \
 printf '%s\n' stock > "$test_root/home/.local/state/omarchy/current/theme.name"
 printf '%s\n' stock > "$test_root/omarchy/themes/stock/backgrounds/one.jpg"
 printf '%s\n' override > "$test_root/home/.config/omarchy/backgrounds/stock/one.jpg"
-printf '%s\n' 'space' > "$test_root/omarchy/themes/stock/backgrounds/two words.jpg"
+printf '%s\n' 'space' > "$test_root/omarchy/themes/stock/backgrounds/two words.JpG"
 printf '%s\n' linked > "$test_root/external/linked/backgrounds/linked.jpg"
 printf '%s\n' xdg > "$test_root/xdg-config/omarchy/themes/xdg-theme/backgrounds/xdg.jpg"
 ln -s "$test_root/external/linked" "$test_root/home/.config/omarchy/themes/linked"
@@ -34,7 +34,7 @@ output=$(HOME="$test_root/home" XDG_CONFIG_HOME="$test_root/xdg-config" XDG_CACH
 grep -q $'^meta\tcurrent-theme\tstock$' <<< "$output"
 grep -q $'^theme\tstock\tStock\t2\t' <<< "$output"
 grep -Fq "$test_root/home/.config/omarchy/backgrounds/stock/one.jpg" <<< "$output"
-grep -Fq "$test_root/omarchy/themes/stock/backgrounds/two words.jpg" <<< "$output"
+grep -Fq "$test_root/omarchy/themes/stock/backgrounds/two words.JpG" <<< "$output"
 grep -Fq "$test_root/external/linked/backgrounds/linked.jpg" <<< "$output"
 grep -Fq "$test_root/xdg-config/omarchy/themes/xdg-theme/backgrounds/xdg.jpg" <<< "$output"
 if grep -Fq "$test_root/private/secret.jpg" <<< "$output"; then
