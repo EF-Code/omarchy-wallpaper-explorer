@@ -30,8 +30,9 @@ fingerprint_for() { find "$1" -maxdepth 0 -type f -printf '%D:%i:%s:%T@:%C@' 2>/
 [[ -n $source_path && -f $source_path && ! -L $source_path ]] || fail "Wallpaper file is unavailable. Refresh Wallpaper Explorer and try again."
 has_controls "$source_path" && fail "Wallpaper path contains unsupported control characters."
 valid_slug "$source_theme" || fail "Wallpaper theme is invalid."
-case "${source_path##*.}" in
-  jpg|JPG|jpeg|JPEG|png|PNG|gif|GIF|bmp|BMP|webp|WEBP) ;;
+source_extension=${source_path##*.}
+case "${source_extension,,}" in
+  jpg|jpeg|png|gif|bmp|webp) ;;
   *) fail "Unsupported wallpaper format." ;;
 esac
 command -v omarchy >/dev/null 2>&1 || fail "Omarchy is unavailable."

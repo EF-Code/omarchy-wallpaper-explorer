@@ -15,6 +15,12 @@ function parseRows(raw) {
   var backgroundTotal = 0
   var lines = String(raw || "").split("\n")
 
+  function normalizedCount(value) {
+    var count = Number(value)
+    if (!isFinite(count)) return 0
+    return Math.min(maximumBackgroundsPerTheme, Math.max(0, Math.floor(count)))
+  }
+
   function ensureTheme(slug, name, count, preview) {
     if (!/^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?$/.test(slug)) return null
     if (!Object.prototype.hasOwnProperty.call(bySlug, slug)) {
@@ -22,14 +28,14 @@ function parseRows(raw) {
       bySlug[slug] = {
         slug: slug,
         name: name || titleForSlug(slug),
-        count: Number(count) || 0,
+        count: normalizedCount(count),
         preview: preview || "",
         backgrounds: []
       }
       themes.push(bySlug[slug])
     } else if (name !== undefined) {
       bySlug[slug].name = name || titleForSlug(slug)
-      bySlug[slug].count = Math.min(maximumBackgroundsPerTheme, Math.max(0, Number(count) || 0))
+      bySlug[slug].count = normalizedCount(count)
       bySlug[slug].preview = preview || ""
     }
     return bySlug[slug]

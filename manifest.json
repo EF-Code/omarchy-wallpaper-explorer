@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.ef-code.wallpaper-explorer",
   "name": "Wallpaper Explorer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "EF-Code",
   "license": "MIT",
   "description": "Browse and apply wallpapers from any installed Omarchy theme without changing theme colors.",

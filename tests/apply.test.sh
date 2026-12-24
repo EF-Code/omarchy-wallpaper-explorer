@@ -32,8 +32,8 @@ grep -Fq 'theme bg set' "$test_root/omarchy.log"
 grep -Fq "$destination" "$test_root/omarchy.log"
 
 mkdir -p "$test_root/xdg-config/omarchy/themes/xdg-theme/backgrounds"
-printf '%s\n' xdg > "$test_root/xdg-config/omarchy/themes/xdg-theme/backgrounds/xdg.jpg"
-xdg_source="$test_root/xdg-config/omarchy/themes/xdg-theme/backgrounds/xdg.jpg"
+printf '%s\n' xdg > "$test_root/xdg-config/omarchy/themes/xdg-theme/backgrounds/xdg.JpG"
+xdg_source="$test_root/xdg-config/omarchy/themes/xdg-theme/backgrounds/xdg.JpG"
 xdg_fingerprint=$(fingerprint_for "$xdg_source")
 xdg_output=$(HOME="$test_root" XDG_CONFIG_HOME="$test_root/xdg-config" \
   XDG_STATE_HOME="$test_root/state" TEST_LOG="$test_root/omarchy.log" \

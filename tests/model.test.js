@@ -41,4 +41,14 @@ const malformed = Model.parseRows([
 ].join("\n"))
 assert.equal(malformed.themes.length, 0)
 
+const boundedCounts = Model.parseRows([
+  "theme\tnegative\tNegative\t-4\t",
+  "theme\tupper-bound\tUpper Bound\t9999\t",
+  "theme\tfractional\tFractional\t3.9\t",
+  "theme\tnonfinite\tNonfinite\tInfinity\t",
+  "theme\tupdated\tUpdated\t1\t",
+  "theme\tupdated\tUpdated\t300\t"
+].join("\n"))
+assert.deepEqual(boundedCounts.themes.map(theme => theme.count), [0, 256, 3, 0, 256])
+
 console.log("Wallpaper Explorer model tests passed")
